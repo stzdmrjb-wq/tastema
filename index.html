@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASTEMA — Movie Recommendations by Cinema DNA</title>
+  <meta name="description" content="Pick 4 films you love. TASTEMA decodes 15 deep cinematic dimensions across 24,600+ films to surface exact matches—no account, no ads, zero tracking." />
+  <meta name="theme-color" content="#060709" />
+  <style>
+    :root {
+      --carbon-void: #060709;
+      --cold-graphite: #171A21;
+      --aero-slate: #858A92;
+      --vapor-white: #E6E7E9;
+      --vapor-lift: #F3F4F6;
+      --ink-primary: #171A21;
+      --ink-soft: #4E535E;
+      --hairline-light: rgba(23, 26, 33, 0.10);
+      --hairline-dark: rgba(255, 255, 255, 0.12);
+      --glass-light: rgba(248, 249, 251, 0.82);
+      --glass-dark: rgba(255, 255, 255, 0.06);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-pill: 999px;
+      --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overflow-x: clip;
+      font-family: var(--font-sans);
+      background: var(--vapor-white);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--cold-graphite);
+      outline-offset: 3px;
+    }
+    .hero a:focus-visible, .hero button:focus-visible {
+      outline-color: #FFFFFF;
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 960px);
+      height: 58px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 17, 23, 0.72);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+      color: #FFFFFF;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.24em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(230, 231, 233, 0.84);
+    }
+    .nav-links a {
+      transition: color 180ms ease;
+    }
+    .nav-links a:hover { color: #FFFFFF; }
+
+    /* HERO — DARK CARBON VOID */
+    .hero {
+      min-height: 92vh;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(38, 43, 54, 0.42), transparent 52%),
+        radial-gradient(circle at 22% 86%, rgba(35, 40, 51, 0.48), transparent 55%),
+        linear-gradient(180deg, #040508 0%, #090B10 46%, #171A21 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 132px 24px 96px;
+      position: relative;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-dark);
+      border: 1px solid var(--hairline-dark);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--vapor-white);
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      max-width: 780px;
+      min-width: 0;
+      overflow-wrap: break-word;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.5;
+      color: rgba(230, 231, 233, 0.78);
+      max-width: 560px;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .btn-primary-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 54px;
+      padding: 0 28px;
+      border-radius: 27px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E6E7E9 100%);
+      color: var(--cold-graphite);
+      font-weight: 700;
+      font-size: 15.5px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 1px #FFFFFF;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+    .btn-primary-light:hover { transform: translateY(-2px); }
+    .btn-ghost-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 54px;
+      padding: 0 26px;
+      border-radius: 27px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+    .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
+    .hero-meta {
+      margin-top: 32px;
+      font-size: 12.5px;
+      color: var(--aero-slate);
+      letter-spacing: 0.02em;
+    }
+
+    /* SECTIONS — LIGHT VAPOR STUDIO */
+    .section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 84px 24px;
+    }
+    .section-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--aero-slate);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--cold-graphite);
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 620px;
+      margin-bottom: 36px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .glass-card {
+      background: linear-gradient(160deg, rgba(252, 252, 254, 0.92), rgba(238, 240, 244, 0.86));
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: 0 12px 28px rgba(23, 26, 33, 0.06);
+    }
+    .glass-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--cold-graphite);
+      margin-bottom: 10px;
+    }
+    .glass-card p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .divider {
+      max-width: 1040px;
+      margin: 0 auto;
+      border: 0;
+      border-top: 1px solid var(--hairline-light);
+    }
+
+    /* PRIVACY POLICY BLOCK */
+    .policy-box {
+      background: linear-gradient(160deg, rgba(252, 252, 254, 0.94), rgba(240, 242, 246, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: 0 14px 32px rgba(23, 26, 33, 0.06);
+      display: grid;
+      gap: 20px;
+    }
+    .policy-box h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--cold-graphite);
+      margin-bottom: 6px;
+    }
+    .policy-box p, .policy-box li {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+    .policy-box ul { padding-left: 18px; display: grid; gap: 6px; }
+
+    /* CONTACT FORM */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .form-card {
+      background: linear-gradient(160deg, rgba(252, 252, 254, 0.96), rgba(240, 242, 246, 0.90));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 16px 36px rgba(23, 26, 33, 0.08);
+      display: grid;
+      gap: 16px;
+    }
+    .field { display: grid; gap: 7px; }
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cold-graphite);
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(23, 26, 33, 0.14);
+      background: #FFFFFF;
+      color: var(--cold-graphite);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      transition: border-color 160ms ease;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--cold-graphite);
+    }
+    .field textarea { min-height: 128px; resize: vertical; }
+    .btn-submit {
+      height: 52px;
+      border: 0;
+      border-radius: 26px;
+      background: linear-gradient(160deg, #2B3140 0%, #171A21 52%, #0E1117 100%);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(23, 26, 33, 0.24);
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+    .btn-submit:hover { transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-status {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--cold-graphite);
+      min-height: 20px;
+    }
+
+    /* FOOTER */
+    .footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+      border-top: 1px solid var(--hairline-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .footer-links { display: flex; gap: 20px; font-weight: 600; color: var(--cold-graphite); }
+    .tmdb-note { width: 100%; font-size: 12px; color: var(--aero-slate); margin-top: 4px; }
+
+    @media (max-width: 820px) {
+      .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 14px; font-size: 12.5px; }
+      .policy-box, .form-card { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <a href="#" class="brand">
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M 5 11 C 5 7.686 7.686 5 11 5 L 28.5 5 C 29.9 5 30.95 6.15 30.76 7.54 C 29.22 19.2 19.2 29.22 7.54 30.76 C 6.15 30.95 5 29.9 5 28.5 Z" fill="#E6E7E9"/>
+        <path d="M 59 11 C 59 7.686 56.314 5 53 5 L 35.5 5 C 34.1 5 33.05 6.15 33.24 7.54 C 34.78 19.2 44.8 29.22 56.46 30.76 C 57.85 30.95 59 29.9 59 28.5 Z" fill="#E6E7E9"/>
+        <path d="M 5 53 C 5 56.314 7.686 59 11 59 L 28.5 59 C 29.9 59 30.95 57.85 30.76 56.46 C 29.22 44.8 19.2 34.78 7.54 33.24 C 6.15 33.05 5 34.1 5 35.5 Z" fill="#E6E7E9"/>
+        <path d="M 59 53 C 59 56.314 56.314 59 53 59 L 35.5 59 C 34.1 59 33.05 57.85 33.24 56.46 C 34.78 44.8 44.8 34.78 56.46 33.24 C 57.85 33.05 59 34.1 59 35.5 Z" fill="#E6E7E9"/>
+      </svg>
+      TASTEMA
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#contact">Support</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-eyebrow">iOS App · 24,600+ Indexed Films</div>
+    <h1>We Know What You’ll Love.</h1>
+    <p>Pick 4 films you love. TASTEMA decodes 15 deep cinematic dimensions to surface ranked, explainable movie recommendations—with zero accounts, zero ads, and zero tracking.</p>
+    <div class="hero-actions">
+      <a class="btn-primary-light" href="#contact">Available on App Store →</a>
+      <a class="btn-ghost-dark" href="#privacy">Read Privacy Policy</a>
+    </div>
+    <div class="hero-meta">15-Dimension Cinema DNA · Daily Updated Catalog · 100% On-Device Privacy</div>
+  </header>
+
+  <section id="features" class="section">
+    <div class="section-eyebrow">Precision Cinema Engine</div>
+    <h2 class="section-title">Beyond lazy genre & decade clones.</h2>
+    <p class="section-sub">Most apps suggest films just because they share a release year or top-10 popularity list. TASTEMA evaluates emotional atmosphere, character dynamics, narrative rhythm, themes, and visual craft.</p>
+    <div class="grid-3">
+      <article class="glass-card">
+        <h3>15-Dimension Cinema DNA</h3>
+        <p>Deterministic matching across atmosphere, archetypes, moral depth, pacing, and cinematography with zero release-year bias.</p>
+      </article>
+      <article class="glass-card">
+        <h3>Explainable Matches</h3>
+        <p>Every recommendation reveals exact match reasons, IMDb ratings, shared dimensions, and film-by-film affinity against your 4 picks.</p>
+      </article>
+      <article class="glass-card">
+        <h3>Private & Minimalist</h3>
+        <p>No sign-up, no tracking, no ads. Free top 10 matches, interactive Taste DNA radar, private watchlist, and 9:16 Story export.</p>
+      </article>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <section id="privacy" class="section">
+    <div class="section-eyebrow">Legal & App Store Privacy</div>
+    <h2 class="section-title">Privacy Policy</h2>
+    <p class="section-sub">Effective Date: December 18, 2026 · Applies to TASTEMA for iOS (<code>com.tastema.app</code>).</p>
+    <div class="policy-box">
+      <div>
+        <h3>1. Zero Personal Data Collected</h3>
+        <p>TASTEMA is designed from the ground up for complete privacy. We do not require an account, login, email address, or profile. We do not collect, store, sell, or share any personal data, usage analytics, device identifiers, or advertising telemetry.</p>
+      </div>
+      <div>
+        <h3>2. On-Device Processing & Local Storage</h3>
+        <p>Your 4 selected films, Taste DNA radar profile, and saved watchlist stay strictly on your device. Daily background catalog updates fetch public film metadata (titles, posters, ratings) without transmitting any personal user information.</p>
+      </div>
+      <div>
+        <h3>3. In-App Purchases</h3>
+        <p>TASTEMA offers an optional one-time non-consumable purchase (<code>Extended Matches #11–#20</code>, $0.99) processed entirely by Apple’s App Store (StoreKit). TASTEMA never sees or stores your payment details. You may restore your purchase anytime via the “Restore Purchases” button inside the app.</p>
+      </div>
+      <div>
+        <h3>4. Third-Party Film Metadata</h3>
+        <p>Film posters, ratings, and metadata are retrieved from The Movie Database (TMDB). This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      </div>
+      <div>
+        <h3>5. Contact & Privacy Questions</h3>
+        <p>If you have any questions about this Privacy Policy or TASTEMA, contact us anytime using the support form below or via <a href="mailto:stzdmrjb@gmail.com" style="text-decoration:underline;font-weight:600;color:#171A21;">stzdmrjb@gmail.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <section id="contact" class="section">
+    <div class="section-eyebrow">Support & Contact</div>
+    <h2 class="section-title">Get in touch.</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="section-sub" style="margin-bottom:20px;">Need help with a purchase restore, have a feature idea, or want to report a catalog issue? Send a message directly to the TASTEMA team—we reply within 24 hours.</p>
+        <div class="glass-card" style="display:grid;gap:10px;">
+          <h3>Direct Support</h3>
+          <p><strong>Email:</strong> <a href="mailto:stzdmrjb@gmail.com" style="text-decoration:underline;">stzdmrjb@gmail.com</a></p>
+          <p><strong>App Bundle:</strong> <code>com.tastema.app</code></p>
+          <p><strong>Social:</strong> Instagram &amp; X <code>@tastema</code></p>
+        </div>
+      </div>
+
+      <form id="contactForm" class="form-card" action="https://formsubmit.co/stzdmrjb@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="TASTEMA App Support Message" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input id="name" name="name" type="text" required placeholder="Alex Morgan" />
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            <option value="App Support">App Support</option>
+            <option value="Purchase / Restore Help">Purchase / Restore Help</option>
+            <option value="Film Catalog Suggestion">Film Catalog Suggestion</option>
+            <option value="Privacy Inquiry">Privacy Inquiry</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required placeholder="How can we help?"></textarea>
+        </div>
+        <button id="submitBtn" type="submit" class="btn-submit">Send Message →</button>
+        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>© 2026 TASTEMA. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="support.html">Support</a>
+      <a href="mailto:stzdmrjb@gmail.com">Contact</a>
+    </div>
+    <div class="tmdb-note">This product uses the TMDB API but is not endorsed or certified by TMDB.</div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+    const btn = document.getElementById('submitBtn');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      statusEl.textContent = '';
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/stzdmrjb@gmail.com', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form),
+        });
+        if (res.ok) {
+          form.reset();
+          statusEl.textContent = 'Message sent! We will get back to you shortly.';
+        } else {
+          statusEl.textContent = 'Could not send via form. Please email stzdmrjb@gmail.com directly.';
+        }
+      } catch {
+        statusEl.textContent = 'Network issue. Please email stzdmrjb@gmail.com directly.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Message →';
+      }
+    });
+  </script>
+</body>
+</html>
