@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TASTEMA — Movie Recommendations by Cinema DNA</title>
-  <meta name="description" content="Pick 4 films you love. TASTEMA decodes 15 deep cinematic dimensions across 24,600+ films to surface exact matches—no account, no ads, zero tracking." />
+  <meta name="description" content="Pick 2–4 movies you love. TASTEMA 1.6 analyzes cinematic signals on your device across 24,599 indexed movies to deliver 10 explained recommendations—free, no account, no ads, no tracking." />
   <meta name="theme-color" content="#060709" />
   <style>
     :root {
@@ -342,9 +342,20 @@
     .tmdb-note { width: 100%; font-size: 12px; color: var(--aero-slate); margin-top: 4px; }
 
     @media (max-width: 820px) {
-      .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3, .contact-grid { grid-template-columns: minmax(0, 1fr); }
       .nav-links { gap: 14px; font-size: 12.5px; }
       .policy-box, .form-card { padding: 24px; }
+    }
+    .section, .footer { overflow-wrap: anywhere; }
+    .section > *, .form-card, .field, .field select { min-width: 0; }
+    @media (max-width: 440px) {
+      .nav-links { gap: 10px; font-size: 12px; }
+      .brand { letter-spacing: 1px; font-size: 14px; }
+      .section { padding-inline: 16px; }
+      .policy-box, .form-card, .glass-card { padding: 20px; }
+    }
+    @media (max-width: 355px) {
+      .nav-links a:first-child { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
@@ -370,32 +381,32 @@
   </nav>
 
   <header class="hero">
-    <div class="hero-eyebrow">iOS App · 24,600+ Indexed Films</div>
-    <h1>We Know What You’ll Love.</h1>
-    <p>Pick 4 films you love. TASTEMA decodes 15 deep cinematic dimensions to surface ranked, explainable movie recommendations—with zero accounts, zero ads, and zero tracking.</p>
+    <div class="hero-eyebrow">iOS App · Version 1.6 · 100% Free</div>
+    <h1>Find Your Next Movie.</h1>
+    <p>Pick 2–4 movies you love. TASTEMA analyzes cinematic signals on your device to surface 10 ranked, explainable movie recommendations—free, with no account, no ads, and no tracking.</p>
     <div class="hero-actions">
-      <a class="btn-primary-light" href="#contact">Available on App Store →</a>
+      <a class="btn-primary-light" href="#contact">Contact &amp; Support →</a>
       <a class="btn-ghost-dark" href="#privacy">Read Privacy Policy</a>
     </div>
-    <div class="hero-meta">15-Dimension Cinema DNA · Daily Updated Catalog · 100% On-Device Privacy</div>
+    <div class="hero-meta">24,599 Movies Bundled · 10 Matches · 100% Free · No Account</div>
   </header>
 
   <section id="features" class="section">
     <div class="section-eyebrow">Precision Cinema Engine</div>
-    <h2 class="section-title">Beyond lazy genre & decade clones.</h2>
-    <p class="section-sub">Most apps suggest films just because they share a release year or top-10 popularity list. TASTEMA evaluates emotional atmosphere, character dynamics, narrative rhythm, themes, and visual craft.</p>
+    <h2 class="section-title">Find the stories your favorites have in common.</h2>
+    <p class="section-sub">TASTEMA compares plot, mood, character relationships, pacing and visual style. It gives more weight to distinctive ideas that appear in several of your picks.</p>
     <div class="grid-3">
       <article class="glass-card">
-        <h3>15-Dimension Cinema DNA</h3>
-        <p>Deterministic matching across atmosphere, archetypes, moral depth, pacing, and cinematography with zero release-year bias.</p>
+        <h3>Deep Cinema Signals</h3>
+        <p>Pick two to four movies. Tastema compares their available catalog details and ranks ten suggestions on your device.</p>
       </article>
       <article class="glass-card">
         <h3>Explainable Matches</h3>
-        <p>Every recommendation reveals exact match reasons, IMDb ratings, shared dimensions, and film-by-film affinity against your 4 picks.</p>
+        <p>Open a movie to see what connects it to your picks, compare the individual similarities and read its synopsis.</p>
       </article>
       <article class="glass-card">
-        <h3>Private & Minimalist</h3>
-        <p>No sign-up, no tracking, no ads. Free top 10 matches, interactive Taste DNA radar, private watchlist, and 9:16 Story export.</p>
+        <h3>Private &amp; Completely Free</h3>
+        <p>No sign-up, no tracking, no ads, and no in-app purchases. All 10 ranked matches, interactive Taste DNA radar, local saved watchlist, and 9:16 Story export are completely free.</p>
       </article>
     </div>
   </section>
@@ -405,27 +416,36 @@
   <section id="privacy" class="section">
     <div class="section-eyebrow">Legal & App Store Privacy</div>
     <h2 class="section-title">Privacy Policy</h2>
-    <p class="section-sub">Effective Date: December 18, 2026 · Applies to TASTEMA for iOS (<code>com.tastema.app</code>).</p>
+    <p class="section-sub">Effective Date: December 31, 2026 · Applies to TASTEMA 1.6 for iOS (<code>com.tastema.app</code>) and this website.</p>
     <div class="policy-box">
       <div>
-        <h3>1. Zero Personal Data Collected</h3>
-        <p>TASTEMA is designed from the ground up for complete privacy. We do not require an account, login, email address, or profile. We do not collect, store, sell, or share any personal data, usage analytics, device identifiers, or advertising telemetry.</p>
+        <h3>1. iOS App — No Personal Data Collected &amp; No Payments</h3>
+        <p>The TASTEMA iOS app is completely free with no in-app purchases, subscriptions, or paywalls. It does not require an account, login, email address, or profile, and includes no ads, analytics SDKs, cookies, or tracking identifiers.</p>
       </div>
       <div>
-        <h3>2. On-Device Processing & Local Storage</h3>
-        <p>Your 4 selected films, Taste DNA radar profile, and saved watchlist stay strictly on your device. Daily background catalog updates fetch public film metadata (titles, posters, ratings) without transmitting any personal user information.</p>
+        <h3>2. iOS App — On-Device Processing, Storage &amp; Deletion</h3>
+        <p>Movie search, Taste DNA analysis, and ranking of your 10 recommendations run entirely on your device against the bundled 24,599-movie TMDB catalog (no remote catalog download or background updater). Only minimal local state is stored on your device:</p>
+        <ul>
+          <li><strong>Saved watchlist</strong> (<code>tastema_saved_watchlist_v2</code>): movie IDs you bookmark. Remove any movie anytime inside Saved, or uninstall the app to clear all local data.</li>
+        </ul>
       </div>
       <div>
-        <h3>3. In-App Purchases</h3>
-        <p>TASTEMA offers an optional one-time non-consumable purchase (<code>Extended Matches #11–#20</code>, $0.99) processed entirely by Apple’s App Store (StoreKit). TASTEMA never sees or stores your payment details. You may restore your purchase anytime via the “Restore Purchases” button inside the app.</p>
+        <h3>3. iOS App — Network Requests</h3>
+        <ul>
+          <li><strong>Movie posters:</strong> Loaded over the internet directly from TMDB’s image CDN (<code>image.tmdb.org</code>) with no user identifier attached.</li>
+        </ul>
       </div>
       <div>
-        <h3>4. Third-Party Film Metadata</h3>
-        <p>Film posters, ratings, and metadata are retrieved from The Movie Database (TMDB). This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        <h3>4. Website — Contact Form &amp; Third-Party Processor</h3>
+        <p>This website is static and does not set advertising or analytics cookies. When you voluntarily submit the support form below, your name, email address, topic, and message are transmitted to our form-delivery processor, <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">FormSubmit</a> (<code>formsubmit.co</code>), solely to forward your inquiry to <code>stzdmrjb@gmail.com</code>. We use that information only to respond to your support request and delete correspondence upon request by emailing us.</p>
       </div>
       <div>
-        <h3>5. Contact & Privacy Questions</h3>
-        <p>If you have any questions about this Privacy Policy or TASTEMA, contact us anytime using the support form below or via <a href="mailto:stzdmrjb@gmail.com" style="text-decoration:underline;font-weight:600;color:#171A21;">stzdmrjb@gmail.com</a>.</p>
+        <h3>5. TMDB Attribution</h3>
+        <p>Movie details and posters are provided by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">The Movie Database (TMDB)</a>. Recommendations are ranked independently by TASTEMA. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      </div>
+      <div>
+        <h3>6. Contact &amp; Privacy Questions</h3>
+        <p>Questions or deletion requests? Use the support form below or email <a href="mailto:stzdmrjb@gmail.com" style="text-decoration:underline;font-weight:600;color:#171A21;">stzdmrjb@gmail.com</a>.</p>
       </div>
     </div>
   </section>
@@ -437,12 +457,12 @@
     <h2 class="section-title">Get in touch.</h2>
     <div class="contact-grid">
       <div>
-        <p class="section-sub" style="margin-bottom:20px;">Need help with a purchase restore, have a feature idea, or want to report a catalog issue? Send a message directly to the TASTEMA team—we reply within 24 hours.</p>
+        <p class="section-sub" style="margin-bottom:20px;">Have a feature idea or a catalog correction? Send us a message.</p>
         <div class="glass-card" style="display:grid;gap:10px;">
           <h3>Direct Support</h3>
           <p><strong>Email:</strong> <a href="mailto:stzdmrjb@gmail.com" style="text-decoration:underline;">stzdmrjb@gmail.com</a></p>
           <p><strong>App Bundle:</strong> <code>com.tastema.app</code></p>
-          <p><strong>Social:</strong> Instagram &amp; X <code>@tastema</code></p>
+          <p><strong>Instagram:</strong> <code>@tastema.app</code></p>
         </div>
       </div>
 
@@ -463,7 +483,6 @@
           <label for="topic">Topic</label>
           <select id="topic" name="topic">
             <option value="App Support">App Support</option>
-            <option value="Purchase / Restore Help">Purchase / Restore Help</option>
             <option value="Film Catalog Suggestion">Film Catalog Suggestion</option>
             <option value="Privacy Inquiry">Privacy Inquiry</option>
           </select>
@@ -472,6 +491,7 @@
           <label for="message">Message</label>
           <textarea id="message" name="message" required placeholder="How can we help?"></textarea>
         </div>
+        <p>Your message and contact details go through FormSubmit to reach our support team. <a href="privacy.html" style="text-decoration:underline">Privacy Policy</a></p>
         <button id="submitBtn" type="submit" class="btn-submit">Send Message →</button>
         <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
       </form>
@@ -485,7 +505,12 @@
       <a href="support.html">Support</a>
       <a href="mailto:stzdmrjb@gmail.com">Contact</a>
     </div>
-    <div class="tmdb-note">This product uses the TMDB API but is not endorsed or certified by TMDB.</div>
+    <div class="tmdb-note" style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" aria-label="The Movie Database (TMDB)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 273.42 35.52" width="112" height="14.55" role="img" aria-label="The Movie Database (TMDB)"><defs><linearGradient id="tmdbGradSite" y1="17.76" x2="273.42" y2="17.76" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#90cea1"/><stop offset="0.56" stop-color="#3cbec9"/><stop offset="1" stop-color="#00b3e5"/></linearGradient></defs><path fill="url(#tmdbGradSite)" d="M191.85,35.37h63.9A17.67,17.67,0,0,0,273.42,17.7h0A17.67,17.67,0,0,0,255.75,0h-63.9A17.67,17.67,0,0,0,174.18,17.7h0A17.67,17.67,0,0,0,191.85,35.37ZM10.1,35.42h7.8V6.92H28V0H0v6.9H10.1Zm28.1,0H46V8.25h.1L55.05,35.4h6L70.3,8.25h.1V35.4h7.8V0H66.45l-8.2,23.1h-.1L50,0H38.2ZM89.14.12h11.7a33.56,33.56,0,0,1,8.08,1,18.52,18.52,0,0,1,6.67,3.08,15.09,15.09,0,0,1,4.53,5.52,18.5,18.5,0,0,1,1.67,8.25,16.91,16.91,0,0,1-1.62,7.58,16.3,16.3,0,0,1-4.38,5.5,19.24,19.24,0,0,1-6.35,3.37,24.53,24.53,0,0,1-7.55,1.15H89.14Zm7.8,28.2h4a21.66,21.66,0,0,0,5-.55A10.58,10.58,0,0,0,110,26a8.73,8.73,0,0,0,2.68-3.35,11.9,11.9,0,0,0,1-5.08,9.87,9.87,0,0,0-1-4.52,9.17,9.17,0,0,0-2.63-3.18A11.61,11.61,0,0,0,106.22,8a17.06,17.06,0,0,0-4.68-.63h-4.6ZM133.09.12h13.2a32.87,32.87,0,0,1,4.63.33,12.66,12.66,0,0,1,4.17,1.3,7.94,7.94,0,0,1,3,2.72,8.34,8.34,0,0,1,1.15,4.65,7.48,7.48,0,0,1-1.67,5,9.13,9.13,0,0,1-4.43,2.82V17a10.28,10.28,0,0,1,3.18,1,8.51,8.51,0,0,1,2.45,1.85,7.79,7.79,0,0,1,1.57,2.62,9.16,9.16,0,0,1,.55,3.2,8.52,8.52,0,0,1-1.2,4.68,9.32,9.32,0,0,1-3.1,3A13.38,13.38,0,0,1,152.32,35a22.5,22.5,0,0,1-4.73.5h-14.5Zm7.8,14.15h5.65a7.65,7.65,0,0,0,1.78-.2,4.78,4.78,0,0,0,1.57-.65,3.43,3.43,0,0,0,1.13-1.2,3.63,3.63,0,0,0,.42-1.8A3.3,3.3,0,0,0,151,8.6a3.42,3.42,0,0,0-1.23-1.13A6.07,6.07,0,0,0,148,6.9a9.9,9.9,0,0,0-1.85-.18h-5.3Zm0,14.65h7a8.27,8.27,0,0,0,1.83-.2,4.67,4.67,0,0,0,1.67-.7,3.93,3.93,0,0,0,1.23-1.3,3.8,3.8,0,0,0,.47-1.95,3.16,3.16,0,0,0-.62-2,4,4,0,0,0-1.58-1.18,8.23,8.23,0,0,0-2-.55,15.12,15.12,0,0,0-2.05-.15h-5.9Z"/></svg>
+      </a>
+      <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+    </div>
   </footer>
 
   <script>
@@ -497,21 +522,26 @@
       btn.disabled = true;
       btn.textContent = 'Sending…';
       statusEl.textContent = '';
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
       try {
         const res = await fetch('https://formsubmit.co/ajax/stzdmrjb@gmail.com', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
+          signal: controller.signal,
           body: new FormData(form),
         });
-        if (res.ok) {
+        const data = await res.json().catch(() => null);
+        if (res.ok && (data?.success === true || data?.success === 'true')) {
           form.reset();
           statusEl.textContent = 'Message sent! We will get back to you shortly.';
         } else {
           statusEl.textContent = 'Could not send via form. Please email stzdmrjb@gmail.com directly.';
         }
       } catch {
-        statusEl.textContent = 'Network issue. Please email stzdmrjb@gmail.com directly.';
+        statusEl.textContent = 'Delivery could not be confirmed. You can also email stzdmrjb@gmail.com.';
       } finally {
+        clearTimeout(timeout);
         btn.disabled = false;
         btn.textContent = 'Send Message →';
       }

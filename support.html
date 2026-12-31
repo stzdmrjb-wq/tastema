@@ -4,9 +4,64 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support — TASTEMA</title>
-  <meta http-equiv="refresh" content="0; url=index.html#contact" />
+  <style>
+    :root { --bg:#E6E7E9; --ink:#171A21; --soft:#4E535E; --muted:#858A92; --card:rgba(252,252,254,0.94); --line:rgba(6,7,9,0.09); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; background:var(--bg); color:var(--ink); padding:48px 20px 80px; -webkit-font-smoothing:antialiased; }
+    main { max-width:740px; margin:0 auto; background:var(--card); border:1px solid #fff; border-radius:28px; padding:36px; box-shadow:0 16px 36px rgba(23,26,33,0.07); display:grid; gap:20px; }
+    a { color:var(--ink); }
+    h1 { font-size:32px; letter-spacing:-0.03em; }
+    h2 { font-size:17px; margin-bottom:6px; }
+    p { font-size:15px; line-height:1.65; color:var(--soft); }
+    .top { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
+    .item { padding-top:14px; border-top:1px solid var(--line); }
+    .cta { display:inline-block; margin-top:8px; padding:11px 18px; border-radius:999px; background:#171A21; color:#fff; text-decoration:none; font-size:14px; font-weight:600; }
+    .links { display:flex; flex-wrap:wrap; gap:14px; font-size:13.5px; }
+    main { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+    .top { gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 480px) {
+      body { padding: 20px 12px 40px; }
+      main { padding: 22px 18px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
 </head>
 <body>
-  <p>Redirecting to <a href="index.html#contact">TASTEMA Support</a>…</p>
+  <main>
+    <div class="top"><strong>TASTEMA</strong><a href="index.html">← Back to Home</a></div>
+    <h1>Support</h1>
+    <p>TASTEMA 1.6 is a free movie recommendation app for iOS (<code>com.tastema.app</code>). Pick 2–4 movies to get 10 ranked, explained matches on your device—no account, no ads, and no in-app purchases.</p>
+
+    <div class="item">
+      <h2>Contact Us</h2>
+      <p>Questions or bug reports? Email us directly or use the web contact form on our home page (delivered via FormSubmit).</p>
+      <div class="links" style="margin-top:8px;align-items:center;">
+        <a class="cta" href="mailto:stzdmrjb@gmail.com">stzdmrjb@gmail.com</a>
+        <a href="index.html#contact">Open contact form →</a>
+      </div>
+    </div>
+
+
+    <div class="item">
+      <h2>How Matching &amp; Data Work</h2>
+      <p>Movie recommendations run entirely on your device against the bundled 24,599-movie TMDB catalog with no remote catalog updater. Every analysis returns 10 explained matches for free. Your saved watchlist stays locally on your device. Movie posters load over the internet from TMDB’s image CDN without user identifiers.</p>
+    </div>
+
+    <div class="item">
+      <h2>Where are my saved movies?</h2>
+      <p>Tap <strong>Saved</strong> in the bottom bar of your results to review the movies you bookmarked. Saved films stay on this device.</p>
+    </div>
+
+    <div class="item">
+      <h2>Attribution</h2>
+      <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </div>
+
+    <div class="item links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">themoviedb.org</a>
+    </div>
+    <p style="font-size:12.5px;color:#858A92;">© 2026 TASTEMA. All rights reserved.</p>
+  </main>
 </body>
 </html>

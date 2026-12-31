@@ -12,20 +12,52 @@
     a { color:var(--ink); }
     h1 { font-size:32px; letter-spacing:-0.03em; }
     h2 { font-size:17px; margin-bottom:6px; }
-    p { font-size:15px; line-height:1.65; color:var(--soft); }
+    p, li { font-size:15px; line-height:1.65; color:var(--soft); }
+    ul { padding-left:20px; display:grid; gap:6px; }
     .top { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
+    main { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+    .top { gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 480px) {
+      body { padding: 20px 12px 40px; }
+      main { padding: 22px 18px; }
+      h1 { font-size: 28px; }
+    }
   </style>
 </head>
 <body>
   <main>
     <div class="top"><strong>TASTEMA</strong><a href="index.html">← Back to Home</a></div>
     <h1>Privacy Policy</h1>
-    <p>Effective Date: December 18, 2026 · App: TASTEMA (<code>com.tastema.app</code>)</p>
-    <div><h2>1. Data Not Collected</h2><p>TASTEMA does not require an account and does not collect, track, store, or share any personal data, analytics, advertising identifiers, or user profiles.</p></div>
-    <div><h2>2. Local On-Device Storage</h2><p>Your selected films, Taste DNA radar, and saved watchlist are processed and stored exclusively on your device. Daily background catalog updates download public movie metadata without sending any user data.</p></div>
-    <div><h2>3. In-App Purchases</h2><p>Optional one-time purchases (<code>com.tastema.app.unlock_extended_matches</code>, $0.99) are processed securely by Apple StoreKit. TASTEMA never accesses payment details. Use “Restore Purchases” inside the app anytime.</p></div>
-    <div><h2>4. Third-Party Attribution</h2><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>
-    <div><h2>5. Contact</h2><p>Questions? Reach us at <a href="mailto:stzdmrjb@gmail.com">stzdmrjb@gmail.com</a> or visit our <a href="support.html">Support Page</a>.</p></div>
+    <p>Effective Date: December 31, 2026 · App: TASTEMA 1.6 for iOS (<code>com.tastema.app</code>) and website.</p>
+    <div>
+      <h2>1. iOS App — No Personal Data Collected &amp; No Payments</h2>
+      <p>TASTEMA is completely free with no in-app purchases, subscriptions, or paywalls. It does not require an account and contains no ads, analytics SDKs, cookies, or tracking identifiers.</p>
+    </div>
+    <div>
+      <h2>2. iOS App — Local On-Device Storage &amp; Deletion</h2>
+      <p>Movie search, Taste DNA analysis, and ranking of your 10 matches run entirely on your device against the bundled 24,599-movie TMDB catalog with no remote catalog download or background updater. Only minimal local state is stored:</p>
+      <ul>
+        <li><strong>Saved watchlist</strong> (<code>tastema_saved_watchlist_v2</code>): movie IDs you bookmark. Remove any film inside Saved or uninstall the app to clear all stored data.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>3. iOS App — Network Requests</h2>
+      <ul>
+        <li><strong>Movie posters:</strong> Loaded over the internet directly from TMDB’s image CDN (<code>image.tmdb.org</code>) without user identifiers.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>4. Website — Contact Form</h2>
+      <p>This static website sets no advertising or analytics cookies. When you submit the contact form on <a href="index.html#contact">the home page</a>, your name, email address, topic, and message are processed by <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> (<code>formsubmit.co</code>) solely to deliver your message to <code>stzdmrjb@gmail.com</code>. You may request deletion of support correspondence by emailing us.</p>
+    </div>
+    <div>
+      <h2>5. Third-Party Attribution</h2>
+      <p>Movie details and posters are provided by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>. Recommendations are ranked independently by TASTEMA. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </div>
+    <div>
+      <h2>6. Contact</h2>
+      <p>Questions? Email <a href="mailto:stzdmrjb@gmail.com">stzdmrjb@gmail.com</a> or visit our <a href="support.html">Support Page</a>.</p>
+    </div>
     <p style="font-size:12.5px;color:#858A92;">© 2026 TASTEMA. All rights reserved.</p>
   </main>
 </body>
